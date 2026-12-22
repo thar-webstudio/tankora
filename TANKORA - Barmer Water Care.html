@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#083344" />
+  <title>TANKORA | Water Tank Cleaning – Barmer, Rajasthan</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Clean Human Fonts: Plus Jakarta Sans + Hind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#083344',
+              deep: '#051e29',
+              teal: '#0d9488',
+              tealDark: '#0f766e',
+              amber: '#d97706',
+              surface: '#f4f7f8',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind"', 'system-ui', 'sans-serif'],
+            hindi: ['"Hind"', '"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind', system-ui, sans-serif;
+      background: #f4f7f8;
+      color: #083344;
+      padding-bottom: 92px;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .dark body {
+      background: #06181e;
+      color: #e2e8f0;
+    }
+    .dark .surface {
+      background: #0c2630 !important;
+      border-color: #163e4d !important;
+    }
+    .dark .surface-muted {
+      background: #081e26 !important;
+      border-color: #143643 !important;
+    }
+    .dark input, .dark select, .dark textarea {
+      background: #071920 !important;
+      border-color: #1d4a5a !important;
+      color: #f8fafc !important;
+    }
+
+    /* ==================== SPLASH SCREEN ==================== */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #083344;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+    }
+    #splashScreen.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ==================== ANIMATED TANK & SPRAY PIPE ==================== */
+    @keyframes fillTank {
+      0%, 10% { height: 22%; }
+      55%, 80% { height: 78%; }
+      100% { height: 22%; }
+    }
+    @keyframes spraySweep {
+      0% { transform: rotate(-28deg); }
+      50% { transform: rotate(28deg); }
+      100% { transform: rotate(-28deg); }
+    }
+    @keyframes dropletFall {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(68px) scale(0.35); opacity: 0; }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      25% { opacity: 0.75; }
+      100% { transform: translateY(-72px) scale(1.1); opacity: 0; }
+    }
+    @keyframes waveSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(13, 148, 136, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+
+    .tank-water-fill { animation: fillTank 5.2s ease-in-out infinite; }
+    .spray-arm {
+      transform-origin: 50% 6px;
+      animation: spraySweep 2.4s ease-in-out infinite;
+    }
+    .spray-paused .spray-arm,
+    .spray-paused .droplet,
+    .spray-paused .tank-water-fill,
+    .spray-paused .bubble {
+      animation-play-state: paused;
+    }
+    .droplet { animation: dropletFall 0.9s linear infinite; }
+    .bubble { animation: bubbleRise 2.4s ease-in infinite; }
+    .wave-track { width: 200%; animation: waveSlide 6s linear infinite; }
+    .fade-up { animation: fadeUp 0.45s ease-out both; }
+    .wa-pulse { animation: waPulse 2.2s infinite; }
+
+    /* Page Switching */
+    .page { display: none; }
+    .page.active { display: block; animation: fadeUp 0.25s ease-out; }
+
+    /* Modal Slide-Up Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 30, 41, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-backdrop.center-mode { align-items: center; padding: 16px; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 32rem;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 28px 28px 0 0;
+      animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Before/After Slider */
+    .ba-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 36px;
+      width: 36px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #0d9488;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      cursor: ew-resize;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. OPENING SPLASH SCREEN ==================== -->
+  <div id="splashScreen" aria-label="Loading TANKORA">
+    <div class="relative w-44 h-44 flex flex-col items-center justify-center">
+      <div class="relative w-32 h-36 rounded-2xl border-[3px] border-teal-300/80 bg-[#051e29] overflow-hidden shadow-2xl">
+        <!-- Spray Pipe -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-4 bg-slate-300 rounded-b z-20"></div>
+        <div class="spray-arm absolute top-2 left-1/2 -ml-1 w-2 h-8 z-20 flex flex-col items-center">
+          <div class="w-1.5 h-6 bg-teal-200 rounded-full"></div>
+          <div class="w-3 h-2 bg-amber-400 rounded-sm"></div>
+          <span class="droplet w-1 h-2.5 bg-cyan-200 rounded-full absolute top-7 left-0" style="animation-delay:0s"></span>
+          <span class="droplet w-1 h-2.5 bg-cyan-300 rounded-full absolute top-7 -left-2" style="animation-delay:0.25s"></span>
+          <span class="droplet w-1 h-2.5 bg-white rounded-full absolute top-7 left-2" style="animation-delay:0.5s"></span>
+        </div>
+
+        <!-- Rising Water -->
+        <div class="tank-water-fill absolute bottom-0 inset-x-0 bg-teal-500/90 z-10">
+          <div class="absolute -top-2.5 left-0 wave-track flex">
+            <svg viewBox="0 0 120 12" class="w-1/2 h-3 fill-teal-500/90" preserveAspectRatio="none"><path d="M0,6 Q30,0 60,6 T120,6 L120,12 L0,12 Z"/></svg>
+            <svg viewBox="0 0 120 12" class="w-1/2 h-3 fill-teal-500/90" preserveAspectRatio="none"><path d="M0,6 Q30,0 60,6 T120,6 L120,12 L0,12 Z"/></svg>
+          </div>
+          <span class="bubble absolute bottom-2 left-5 w-2 h-2 rounded-full bg-white/60" style="animation-delay:0.2s"></span>
+          <span class="bubble absolute bottom-3 left-14 w-1.5 h-1.5 rounded-full bg-white/70" style="animation-delay:0.9s"></span>
+          <span class="bubble absolute bottom-2 right-5 w-2.5 h-2.5 rounded-full bg-white/50" style="animation-delay:1.4s"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 space-y-1">
+      <h1 class="text-3xl font-extrabold tracking-[0.14em] text-white">TANKORA</h1>
+      <p class="text-xs font-semibold text-teal-200 tracking-widest uppercase">Barmer, Rajasthan</p>
+      <p class="text-[11px] text-slate-300 font-hindi pt-2">साफ़ पानी • सुरक्षित परिवार</p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[150] hidden bg-[#083344] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-teal-400/40 whitespace-nowrap"></div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-[#08222c]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button type="button" onclick="go('home')" class="flex items-center gap-2.5 text-left">
+        <div class="w-9 h-9 rounded-xl bg-[#083344] text-teal-300 flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5S5.5 9.8 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.8 12 2.5 12 2.5zm-1.7 14.1a3.2 3.2 0 0 1-1.9-2.8.8.8 0 0 1 1.6 0 1.6 1.6 0 0 0 1 1.4.8.8 0 0 1-.7 1.4z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-base tracking-wide text-[#083344] dark:text-white leading-none">TANKORA</div>
+          <div class="text-[10px] font-semibold text-teal-700 dark:text-teal-400 mt-0.5 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+            <span>Only in Barmer, Raj.</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full surface-muted bg-slate-100 border border-slate-200 flex items-center justify-center text-sm active:scale-95 transition">
+          🌙
+        </button>
+        <button type="button" onclick="go('bookings')" aria-label="My Bookings" class="w-9 h-9 rounded-full bg-[#083344] text-white flex items-center justify-center text-sm shadow-sm active:scale-95 transition">
+          <span class="relative">
+            📋
+            <span id="hdrBookingDot" class="hidden absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER-FACING MAIN CONTAINER ==================== -->
+  <main class="max-w-lg mx-auto px-4 pt-4">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="page-home" class="page active space-y-6">
+
+      <!-- HERO CARD WITH LIVE ANIMATED TANK & SPRAY PIPE -->
+      <div class="fade-up rounded-3xl bg-[#083344] text-white p-5 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full">
+            <span>📍</span> Strictly Barmer City &amp; Nearby
+          </span>
+          <button type="button" onclick="toggleHeroSpray()" id="sprayToggleBtn" class="text-[10px] font-bold bg-white/10 hover:bg-white/20 border border-white/20 px-2.5 py-1 rounded-full transition">
+            ⏸ Pause Spray
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <div class="space-y-2 flex-1 min-w-0">
+            <h1 class="text-[26px] font-extrabold leading-[1.15] tracking-tight font-hindi">
+              Saaf Paani.<br />Surakshit Parivaar.
+            </h1>
+            <p class="text-xs text-slate-200/90 leading-relaxed font-hindi">
+              Mechanized 6-step water tank cleaning &amp; disinfection at fixed honest prices—sirf Barmer mein.
+            </p>
+          </div>
+
+          <!-- Compact Live Animated Tank Widget -->
+          <div id="heroTankWidget" class="shrink-0 w-24 h-28 rounded-2xl border-2 border-teal-300/70 bg-[#051e29] relative overflow-hidden shadow-inner">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2.5 h-3 bg-slate-300 rounded-b z-20"></div>
+            <div class="spray-arm absolute top-1.5 left-1/2 -ml-1 w-2 h-6 z-20 flex flex-col items-center">
+              <div class="w-1 h-4 bg-teal-200 rounded-full"></div>
+              <div class="w-2.5 h-1.5 bg-amber-400 rounded-sm"></div>
+              <span class="droplet w-1 h-2 bg-cyan-200 rounded-full absolute top-5 left-0" style="animation-delay:0s"></span>
+              <span class="droplet w-1 h-2 bg-cyan-300 rounded-full absolute top-5 -left-1.5" style="animation-delay:0.3s"></span>
+              <span class="droplet w-1 h-2 bg-white rounded-full absolute top-5 left-1.5" style="animation-delay:0.55s"></span>
+            </div>
+            <div class="tank-water-fill absolute bottom-0 inset-x-0 bg-teal-500/85 z-10">
+              <div class="absolute -top-2 left-0 wave-track flex">
+                <svg viewBox="0 0 120 12" class="w-1/2 h-2.5 fill-teal-500/85" preserveAspectRatio="none"><path d="M0,6 Q30,0 60,6 T120,6 L120,12 L0,12 Z"/></svg>
+                <svg viewBox="0 0 120 12" class="w-1/2 h-2.5 fill-teal-500/85" preserveAspectRatio="none"><path d="M0,6 Q30,0 60,6 T120,6 L120,12 L0,12 Z"/></svg>
+              </div>
+              <span class="bubble absolute bottom-1.5 left-3 w-1.5 h-1.5 rounded-full bg-white/60"></span>
+              <span class="bubble absolute bottom-2 right-4 w-2 h-2 rounded-full bg-white/50" style="animation-delay:1s"></span>
+            </div>
+            <span class="absolute bottom-1 inset-x-0 text-center text-[8px] font-bold tracking-wider text-white/90 z-30 uppercase">Live Clean</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="openBooking('Overhead Tank (500L)', 399)" class="mt-4 w-full bg-[#0d9488] hover:bg-[#0f766e] active:scale-[0.98] text-white font-bold text-sm py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+          <span>Book Cleaning Now</span>
+          <span>→</span>
+        </button>
+
+        <!-- Trust Metrics -->
+        <div class="mt-4 pt-3.5 border-t border-white/15 grid grid-cols-3 text-center gap-2">
+          <div>
+            <div class="text-base font-extrabold text-white">500+</div>
+            <div class="text-[10px] text-teal-200 font-medium">Tanks Cleaned</div>
+          </div>
+          <div class="border-x border-white/15">
+            <div class="text-base font-extrabold text-amber-300">4.9 ★</div>
+            <div class="text-[10px] text-teal-200 font-medium">Barmer Rating</div>
+          </div>
+          <div>
+            <div class="text-base font-extrabold text-white">₹399</div>
+            <div class="text-[10px] text-teal-200 font-medium">Fixed Start</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIXED PRICE SERVICES GRID (REAL PHOTOS) -->
+      <div class="space-y-3 fade-up">
+        <div class="flex items-end justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#083344] dark:text-white leading-tight">Fixed Price Services</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">No hidden charges • Honest Barmer rates</p>
+          </div>
+          <button type="button" onclick="go('prices')" class="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline">Rate Card →</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div onclick="openBooking('Overhead Tank (500L)', 399)" class="cursor-pointer surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm active:scale-[0.97] transition">
+            <div class="relative h-28 bg-slate-200">
+              <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/400x260/083344/ffffff?text=Overhead+Tank'" alt="Overhead Tank Cleaning" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <span class="absolute top-2 left-2 bg-white text-[#083344] text-[11px] font-extrabold px-2 py-0.5 rounded-lg shadow">₹399</span>
+              <span class="absolute bottom-2 left-2 right-2 text-white text-xs font-bold leading-tight">Overhead Tank</span>
+            </div>
+            <div class="p-2.5 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">500L–2000L</span>
+              <span class="text-[11px] font-bold text-teal-700 dark:text-teal-400">Book →</span>
+            </div>
+          </div>
+
+          <div onclick="openBooking('Underground Tank / Tanka', 799)" class="cursor-pointer surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm active:scale-[0.97] transition">
+            <div class="relative h-28 bg-slate-200">
+              <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/400x260/0f766e/ffffff?text=Underground+Tanka'" alt="Underground Tanka Cleaning" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <span class="absolute top-2 left-2 bg-white text-[#083344] text-[11px] font-extrabold px-2 py-0.5 rounded-lg shadow">₹799</span>
+              <span class="absolute bottom-2 left-2 right-2 text-white text-xs font-bold leading-tight">Underground Tanka</span>
+            </div>
+            <div class="p-2.5 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Deep Sludge</span>
+              <span class="text-[11px] font-bold text-teal-700 dark:text-teal-400">Book →</span>
+            </div>
+          </div>
+
+          <div onclick="openBooking('UV Disinfection & Anti-Bacterial', 249)" class="cursor-pointer surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm active:scale-[0.97] transition">
+            <div class="relative h-28 bg-slate-200">
+              <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/400x260/0d9488/ffffff?text=UV+Disinfection'" alt="UV Disinfection" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <span class="absolute top-2 left-2 bg-white text-[#083344] text-[11px] font-extrabold px-2 py-0.5 rounded-lg shadow">₹249</span>
+              <span class="absolute bottom-2 left-2 right-2 text-white text-xs font-bold leading-tight">UV Disinfection</span>
+            </div>
+            <div class="p-2.5 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Anti-Bacterial</span>
+              <span class="text-[11px] font-bold text-teal-700 dark:text-teal-400">Book →</span>
+            </div>
+          </div>
+
+          <div onclick="openBooking('Full Home Tank Combo (OH + UG)', 999)" class="cursor-pointer surface bg-white rounded-2xl border-2 border-amber-400/70 overflow-hidden shadow-sm active:scale-[0.97] transition">
+            <div class="relative h-28 bg-slate-200">
+              <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/400x260/d97706/ffffff?text=Full+Home+Combo'" alt="Full Home Combo" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <span class="absolute top-2 left-2 bg-amber-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-lg shadow">₹999</span>
+              <span class="absolute top-2 right-2 bg-[#083344]/90 text-amber-300 text-[9px] font-bold px-1.5 py-0.5 rounded">BEST VALUE</span>
+              <span class="absolute bottom-2 left-2 right-2 text-white text-xs font-bold leading-tight">Full Home Combo</span>
+            </div>
+            <div class="p-2.5 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">OH + UG Tank</span>
+              <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400">Book →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE BEFORE & AFTER SLIDER -->
+      <div class="surface bg-white rounded-3xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-[#083344] dark:text-white">Before &amp; After Cleaning</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Slide left/right to see real difference</p>
+          </div>
+          <span class="text-[10px] font-bold bg-teal-50 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300 px-2.5 py-1 rounded-full">100% Hygienic</span>
+        </div>
+
+        <div class="relative w-full h-48 rounded-2xl overflow-hidden select-none bg-slate-200">
+          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x320/0d9488/ffffff?text=Sparkling+Clean'" alt="After cleaning" class="absolute inset-0 w-full h-full object-cover" />
+          <span class="absolute top-2.5 right-2.5 bg-teal-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">AFTER</span>
+
+          <div id="baBeforeWrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+            <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x320/475569/ffffff?text=Dirty+Tank'" alt="Before cleaning" class="w-full h-full object-cover brightness-50 sepia-[0.85] contrast-125" />
+            <div class="absolute inset-0 bg-amber-950/35"></div>
+            <span class="absolute top-2.5 left-2.5 bg-rose-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">BEFORE</span>
+          </div>
+
+          <div id="baDivider" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-lg pointer-events-none" style="left: 50%;"></div>
+          <input type="range" min="10" max="90" value="50" oninput="updateBeforeAfter(this.value)" aria-label="Before and after comparison slider" class="ba-range absolute inset-0 w-full h-full z-20" />
+        </div>
+      </div>
+
+      <!-- 6-STEP CLEANING PROCESS -->
+      <div class="space-y-3">
+        <h2 class="text-base font-extrabold text-[#083344] dark:text-white">6-Step Cleaning Process</h2>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="surface bg-white border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-[#083344] text-white font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
+            <div><div class="font-bold">Dewatering</div><div class="text-[11px] text-slate-500">Pump out old water</div></div>
+          </div>
+          <div class="surface bg-white border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-[#083344] text-white font-bold text-[11px] flex items-center justify-center shrink-0">2</span>
+            <div><div class="font-bold">Sludge Removal</div><div class="text-[11px] text-slate-500">Mud &amp; silt cleared</div></div>
+          </div>
+          <div class="surface bg-white border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-[#0d9488] text-white font-bold text-[11px] flex items-center justify-center shrink-0">3</span>
+            <div><div class="font-bold">Jet Spray Wash</div><div class="text-[11px] text-slate-500">High-pressure walls</div></div>
+          </div>
+          <div class="surface bg-white border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-[#0d9488] text-white font-bold text-[11px] flex items-center justify-center shrink-0">4</span>
+            <div><div class="font-bold">Vacuuming</div><div class="text-[11px] text-slate-500">Industrial suction</div></div>
+          </div>
+          <div class="surface bg-white border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-amber-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">5</span>
+            <div><div class="font-bold">Disinfection</div><div class="text-[11px] text-slate-500">Anti-bacterial spray</div></div>
+          </div>
+          <div class="surface bg-white border border-slate-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-amber-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">6</span>
+            <div><div class="font-bold">Final Check</div><div class="text-[11px] text-slate-500">Before/After photos</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY BARMER TRUSTS TANKORA + REVIEWS -->
+      <div class="surface bg-white rounded-3xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+        <h2 class="text-base font-extrabold text-[#083344] dark:text-white">Why Barmer Trusts TANKORA</h2>
+        <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold">
+          <div class="surface-muted bg-slate-50 border border-slate-200 rounded-xl p-2.5">👷 Local Barmer Staff</div>
+          <div class="surface-muted bg-slate-50 border border-slate-200 rounded-xl p-2.5">📸 Before/After Proof</div>
+          <div class="surface-muted bg-slate-50 border border-slate-200 rounded-xl p-2.5">💰 Fixed Honest Price</div>
+          <div class="surface-muted bg-slate-50 border border-slate-200 rounded-xl p-2.5">🌿 Eco-Safe Chemicals</div>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="surface-muted bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-bold">Ramesh Choudhary • Shastri Nagar</span>
+              <span class="text-[10px] font-bold text-amber-600">★★★★★</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 font-hindi leading-relaxed">
+              “Bahut hi badiya aur fast kaam kiya. Rate pehle hi fixed bata diya tha, koi extra charge nahi liya.”
+            </p>
+          </div>
+          <div class="surface-muted bg-slate-50 rounded-2xl p-3 border border-slate-100">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-bold">Pooja Rathore • Mahaveer Nagar</span>
+              <span class="text-[10px] font-bold text-amber-600">★★★★★</span>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-300 font-hindi leading-relaxed">
+              “Underground tanka aur upar wali tanki dono ek hi ghante mein ekdam chamka di. Photos bhi bheje.”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER (HIDDEN OWNER TRIGGER: TAP 5 TIMES WITHIN 3 SECONDS) -->
+      <footer class="text-center text-[11px] text-slate-500 pb-4 select-none">
+        <div id="ownerSecretTrigger" onclick="handleSecretTap()" class="font-bold tracking-wide text-[#083344] dark:text-slate-300 cursor-default py-1">
+          TANKORA • WATER CARE SERVICES
+        </div>
+        <div>Serving Exclusively in Barmer, Rajasthan (344001)</div>
+      </footer>
+    </section>
+
+    <!-- ==================== TAB 2: FIXED RATE CARD ==================== -->
+    <section id="page-prices" class="page space-y-4">
+      <div class="rounded-3xl bg-[#083344] text-white p-4">
+        <h2 class="text-lg font-extrabold">Fixed Rate Card – Barmer</h2>
+        <p class="text-xs text-teal-200 mt-0.5">Pay only after service completion • Zero hidden charges</p>
+      </div>
+
+      <div class="surface bg-white rounded-3xl border border-slate-200 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden shadow-sm">
+        <div class="p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">Overhead Tank (500L)</div>
+            <div class="text-[11px] text-slate-500">Mechanized jet wash + vacuum</div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-extrabold text-sm text-[#083344] dark:text-white">₹399</span>
+            <button type="button" onclick="openBooking('Overhead Tank (500L)', 399)" class="bg-[#0d9488] text-white text-xs font-bold px-3 py-1.5 rounded-xl">Book</button>
+          </div>
+        </div>
+        <div class="p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">Overhead Tank (1000L)</div>
+            <div class="text-[11px] text-slate-500">Most popular home tank size</div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-extrabold text-sm text-[#083344] dark:text-white">₹499</span>
+            <button type="button" onclick="openBooking('Overhead Tank (1000L)', 499)" class="bg-[#0d9488] text-white text-xs font-bold px-3 py-1.5 rounded-xl">Book</button>
+          </div>
+        </div>
+        <div class="p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">Overhead Tank (1500L–2000L)</div>
+            <div class="text-[11px] text-slate-500">Large family / duplex tanks</div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-extrabold text-sm text-[#083344] dark:text-white">₹699</span>
+            <button type="button" onclick="openBooking('Overhead Tank (1500L–2000L)', 699)" class="bg-[#0d9488] text-white text-xs font-bold px-3 py-1.5 rounded-xl">Book</button>
+          </div>
+        </div>
+        <div class="p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">Underground Tank / Tanka</div>
+            <div class="text-[11px] text-slate-500">Heavy sludge &amp; wall scrubbing</div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-extrabold text-sm text-[#083344] dark:text-white">₹799</span>
+            <button type="button" onclick="openBooking('Underground Tank / Tanka', 799)" class="bg-[#0d9488] text-white text-xs font-bold px-3 py-1.5 rounded-xl">Book</button>
+          </div>
+        </div>
+        <div class="p-4 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">UV Disinfection Add-on</div>
+            <div class="text-[11px] text-slate-500">99.9% bacteria &amp; algae control</div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-extrabold text-sm text-[#083344] dark:text-white">₹249</span>
+            <button type="button" onclick="openBooking('UV Disinfection & Anti-Bacterial', 249)" class="bg-[#0d9488] text-white text-xs font-bold px-3 py-1.5 rounded-xl">Book</button>
+          </div>
+        </div>
+        <div class="p-4 bg-amber-50/70 dark:bg-amber-950/20 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm flex items-center gap-1.5">Full Home Combo <span class="text-[9px] bg-amber-500 text-white px-1.5 py-0.5 rounded font-bold">SAVE ₹200</span></div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-300">Overhead + Underground Tanka</div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-extrabold text-sm text-[#083344] dark:text-white">₹999</span>
+            <button type="button" onclick="openBooking('Full Home Tank Combo (OH + UG)', 999)" class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-[11px] text-slate-500 px-2">
+        Service available strictly inside <strong>Barmer, Rajasthan (Pincode 344xxx)</strong>.
+      </p>
+    </section>
+
+    <!-- ==================== TAB 3: MY BOOKINGS ==================== -->
+    <section id="page-bookings" class="page space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#083344] dark:text-white">My Bookings</h2>
+          <p class="text-xs text-slate-500">Live status • Barmer only</p>
+        </div>
+        <button type="button" onclick="openBooking('Overhead Tank (500L)', 399)" class="bg-[#0d9488] text-white text-xs font-bold px-3.5 py-2 rounded-full">+ New</button>
+      </div>
+      <div id="bookingsList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: SUPPORT ==================== -->
+    <section id="page-support" class="page space-y-4">
+      <div class="rounded-3xl bg-[#083344] text-white p-5 space-y-3 shadow-md">
+        <h2 class="text-lg font-extrabold">Barmer Support Desk</h2>
+        <p class="text-xs text-teal-100 leading-relaxed">
+          Working Hours: <strong>Daily 7:00 AM – 7:00 PM</strong><br />
+          Location: Station Road, Barmer, Rajasthan (344001)
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <a href="https://wa.me/919829000000?text=Hello%20TANKORA%20Barmer%2C%20I%20want%20to%20book%20water%20tank%20cleaning." target="_blank" rel="noopener" class="bg-[#0d9488] hover:bg-[#0f766e] text-white font-bold text-xs py-3 rounded-2xl text-center">
+            💬 WhatsApp Chat
+          </a>
+          <a href="tel:+919829000000" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs py-3 rounded-2xl text-center border border-white/20">
+            📞 Call Us
+          </a>
+        </div>
+      </div>
+
+      <div class="surface bg-white rounded-3xl border border-slate-200 p-4 space-y-2.5">
+        <h3 class="font-extrabold text-sm text-[#083344] dark:text-white">Common Questions (FAQs)</h3>
+        <details class="surface-muted bg-slate-50 rounded-2xl p-3 border border-slate-100 text-xs">
+          <summary class="font-bold cursor-pointer">Kya aap Jaisalmer ya Jodhpur mein service dete ho?</summary>
+          <p class="mt-1.5 text-slate-600 dark:text-slate-300 font-hindi">Nahi. TANKORA abhi sirf aur sirf <strong>Barmer, Rajasthan (344xxx)</strong> mein uplabdh hai.</p>
+        </details>
+        <details class="surface-muted bg-slate-50 rounded-2xl p-3 border border-slate-100 text-xs">
+          <summary class="font-bold cursor-pointer">Payment kab karna hota hai?</summary>
+          <p class="mt-1.5 text-slate-600 dark:text-slate-300 font-hindi">Tanki poori saaf hone ke baad hi cash ya UPI se fixed rate pay karein.</p>
+        </details>
+        <details class="surface-muted bg-slate-50 rounded-2xl p-3 border border-slate-100 text-xs">
+          <summary class="font-bold cursor-pointer">Safai mein kitna samay lagta hai?</summary>
+          <p class="mt-1.5 text-slate-600 dark:text-slate-300 font-hindi">Aam taur par 45 se 60 minute mein 6-step cleaning poori ho jaati hai.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919829000000?text=Hello%20TANKORA%20Barmer%2C%20I%20need%20tank%20cleaning." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="wa-pulse fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-[#0d9488] text-white shadow-xl flex items-center justify-center text-xl">
+    💬
+  </a>
+
+  <!-- ==================== CUSTOMER BOTTOM NAV (NO ADMIN LINK!) ==================== -->
+  <nav class="fixed bottom-3 inset-x-3 z-50 max-w-lg mx-auto">
+    <div class="surface bg-white/95 backdrop-blur-md border border-slate-200 rounded-3xl shadow-xl px-2 py-1.5 grid grid-cols-4 text-[11px] font-bold text-slate-500">
+      <button type="button" onclick="go('home')" id="nav-home" class="nav-btn flex flex-col items-center py-2 rounded-2xl bg-[#083344] text-white transition">
+        <span class="text-base leading-none">🏠</span>
+        <span class="mt-1">Home</span>
+      </button>
+      <button type="button" onclick="go('prices')" id="nav-prices" class="nav-btn flex flex-col items-center py-2 rounded-2xl transition">
+        <span class="text-base leading-none">₹</span>
+        <span class="mt-1">Prices</span>
+      </button>
+      <button type="button" onclick="go('bookings')" id="nav-bookings" class="nav-btn flex flex-col items-center py-2 rounded-2xl transition">
+        <span class="text-base leading-none">📋</span>
+        <span class="mt-1">Bookings</span>
+      </button>
+      <button type="button" onclick="go('support')" id="nav-support" class="nav-btn flex flex-col items-center py-2 rounded-2xl transition">
+        <span class="text-base leading-none">💬</span>
+        <span class="mt-1">Support</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== CUSTOMER BOOKING MODAL ==================== -->
+  <div id="bookingModal" class="modal-backdrop" onclick="closeBooking()">
+    <div class="modal-sheet surface bg-white p-5 space-y-3.5" onclick="event.stopPropagation()">
+      <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto -mt-1"></div>
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#083344] dark:text-white">Book Cleaning (Barmer)</h3>
+          <p class="text-[11px] text-amber-700 dark:text-amber-400 font-semibold">Strictly Barmer city only • Pincode 344xxx</p>
+        </div>
+        <button type="button" onclick="closeBooking()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-sm">✕</button>
+      </div>
+
+      <form onsubmit="submitBooking(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1">Service &amp; Fixed Price</label>
+          <select id="bkService" onchange="syncSelectedPrice()" class="w-full p-3 rounded-2xl border border-slate-200 font-semibold">
+            <option value="Overhead Tank (500L)" data-size="500L" data-price="399">Overhead Tank (500L) — ₹399 Fixed</option>
+            <option value="Overhead Tank (1000L)" data-size="1000L" data-price="499">Overhead Tank (1000L) — ₹499 Fixed</option>
+            <option value="Overhead Tank (1500L–2000L)" data-size="1500L–2000L" data-price="699">Overhead Tank (1500L–2000L) — ₹699 Fixed</option>
+            <option value="Underground Tank / Tanka" data-size="Underground" data-price="799">Underground Tank / Tanka — ₹799 Fixed</option>
+            <option value="UV Disinfection & Anti-Bacterial" data-size="Add-on" data-price="249">UV Disinfection &amp; Anti-Bacterial — ₹249 Fixed</option>
+            <option value="Full Home Tank Combo (OH + UG)" data-size="OH + UG" data-price="999">Full Home Tank Combo (OH + UG) — ₹999 Fixed</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold mb-1">Barmer Area</label>
+            <select id="bkArea" class="w-full p-3 rounded-2xl border border-slate-200">
+              <option>Shastri Nagar</option>
+              <option>Mahaveer Nagar</option>
+              <option>Nehru Nagar</option>
+              <option>Chohtan Road</option>
+              <option>Balotra Road</option>
+              <option>Sindhari Road</option>
+              <option>Station Road</option>
+              <option>Other Barmer Area</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Barmer Pincode</label>
+            <input id="bkPin" type="text" maxlength="6" value="344001" placeholder="344xxx" required class="w-full p-3 rounded-2xl border border-slate-200 font-bold" />
+          </div>
+        </div>
+        <p id="pinError" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          Sorry! We only serve Barmer, Rajasthan (pincode starting with 344). Bookings for Jaisalmer (345) or Jodhpur (342) are not accepted.
+        </p>
+
+        <div>
+          <label class="block font-bold mb-1">Full Address (House No. / Colony)</label>
+          <input id="bkAddress" type="text" required placeholder="House No., Street, Colony" class="w-full p-3 rounded-2xl border border-slate-200" />
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Landmark (Pehchan)</label>
+          <input id="bkLandmark" type="text" required placeholder="e.g., Near Hanuman Mandir / Govt School" class="w-full p-3 rounded-2xl border border-slate-200" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold mb-1">Preferred Date</label>
+            <input id="bkDate" type="date" required class="w-full p-3 rounded-2xl border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Time Slot</label>
+            <select id="bkSlot" class="w-full p-3 rounded-2xl border border-slate-200">
+              <option>7 AM – 10 AM</option>
+              <option>10 AM – 1 PM</option>
+              <option>2 PM – 5 PM</option>
+              <option>5 PM – 7 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold mb-1">Your Name</label>
+            <input id="bkName" type="text" required placeholder="Full name" class="w-full p-3 rounded-2xl border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Mobile Number</label>
+            <input id="bkPhone" type="tel" maxlength="10" pattern="[0-9]{10}" required placeholder="10-digit number" class="w-full p-3 rounded-2xl border border-slate-200" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-[#0d9488] hover:bg-[#0f766e] text-white font-bold text-sm py-3.5 rounded-2xl shadow-md transition">
+          Confirm Booking • <span id="bkBtnPrice">₹399</span> Fixed
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== HIDDEN OWNER PIN MODAL ==================== -->
+  <div id="ownerPinModal" class="modal-backdrop center-mode" onclick="closeOwnerPinModal()">
+    <div class="surface bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3.5 text-center" onclick="event.stopPropagation()">
+      <div class="w-12 h-12 rounded-2xl bg-[#083344] text-teal-300 mx-auto flex items-center justify-center text-xl shadow">
+        🔐
+      </div>
+      <div>
+        <h3 class="text-base font-extrabold text-[#083344] dark:text-white">Owner Access</h3>
+        <p class="text-[11px] text-slate-500">Enter Owner PIN to manage Barmer bookings</p>
+      </div>
+      <input id="ownerPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full text-center tracking-[0.4em] text-lg font-extrabold p-3 rounded-2xl border border-slate-300 outline-none focus:border-teal-600" />
+      <p id="ownerPinErr" class="hidden text-[11px] font-bold text-rose-600">Incorrect PIN. Try again.</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeOwnerPinModal()" class="py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="verifyOwnerPin()" class="py-2.5 rounded-2xl bg-[#083344] text-white text-xs font-bold shadow">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HIDDEN OWNER ADMIN DASHBOARD OVERLAY ==================== -->
+  <div id="ownerDashboard" class="fixed inset-0 z-[100] hidden bg-[#f4f7f8] dark:bg-[#06181e] overflow-y-auto">
+    <!-- Sticky Admin Top Bar -->
+    <div class="sticky top-0 z-20 bg-[#083344] text-white px-4 py-3 shadow-md">
+      <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-extrabold tracking-wide">TANKORA Owner Desk</h2>
+            <span id="adminNewBadge" class="hidden bg-amber-400 text-[#083344] text-[10px] font-extrabold px-2 py-0.5 rounded-full animate-pulse">NEW</span>
+          </div>
+          <p class="text-[10px] text-teal-200">Barmer Booking Manager • Private Device View</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="toggleAdminSettings()" title="Change PIN" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-xs flex items-center justify-center">⚙️</button>
+          <button type="button" onclick="closeOwnerDashboard()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-full">Exit ✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-4 py-4 space-y-4 pb-16">
+      <!-- Optional PIN Change Drawer -->
+      <div id="adminSettingsBox" class="hidden surface bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-extrabold text-[#083344] dark:text-white">🔐 Change Owner PIN</span>
+          <button type="button" onclick="toggleAdminSettings()" class="text-xs font-bold text-slate-400">✕</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="newOwnerPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN (4–8 digits)" class="flex-1 p-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+          <button type="button" onclick="saveNewOwnerPin()" class="bg-[#0d9488] text-white text-xs font-bold px-4 rounded-xl">Save</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-3">
+          <div class="text-[10px] font-bold text-slate-500 uppercase">Total</div>
+          <div id="kpiTotal" class="text-xl font-extrabold text-[#083344] dark:text-white mt-0.5">0</div>
+        </div>
+        <div class="surface bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200 p-3">
+          <div class="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase">Pending</div>
+          <div id="kpiPending" class="text-xl font-extrabold text-amber-700 dark:text-amber-300 mt-0.5">0</div>
+        </div>
+        <div class="surface bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 p-3">
+          <div class="text-[10px] font-bold text-sky-800 dark:text-sky-300 uppercase">Assigned</div>
+          <div id="kpiAssigned" class="text-xl font-extrabold text-sky-700 dark:text-sky-300 mt-0.5">0</div>
+        </div>
+        <div class="surface bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl border border-emerald-200 p-3">
+          <div class="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase">Completed</div>
+          <div id="kpiCompleted" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">0</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 surface bg-[#083344] text-white rounded-2xl p-3">
+          <div class="text-[10px] font-bold text-teal-200 uppercase">Revenue</div>
+          <div id="kpiRevenue" class="text-xl font-extrabold text-white mt-0.5">₹0</div>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="exportBookingsCSV()" class="bg-[#083344] hover:bg-[#0b455b] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm">
+          ⬇️ Export CSV
+        </button>
+        <button type="button" onclick="addDemoBookings()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm">
+          + Add Demo Bookings
+        </button>
+        <button type="button" onclick="renderAdminDashboard()" class="surface bg-white border border-slate-200 text-xs font-bold px-3.5 py-2.5 rounded-xl">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <!-- Search + Status Filter Pills -->
+      <div class="space-y-2.5">
+        <input id="adminSearch" type="search" oninput="renderAdminDashboard()" placeholder="Search Booking ID (TNK-...), Name, Phone, or Barmer area..." class="w-full p-3 rounded-2xl border border-slate-200 surface bg-white text-xs font-medium outline-none focus:border-teal-600" />
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 text-xs font-bold">
+          <button type="button" onclick="setAdminFilter('All', this)" class="adm-pill shrink-0 bg-[#083344] text-white px-3.5 py-2 rounded-full">All</button>
+          <button type="button" onclick="setAdminFilter('Pending', this)" class="adm-pill shrink-0 surface bg-white border border-slate-200 text-slate-600 px-3.5 py-2 rounded-full">Pending</button>
+          <button type="button" onclick="setAdminFilter('Assigned', this)" class="adm-pill shrink-0 surface bg-white border border-slate-200 text-slate-600 px-3.5 py-2 rounded-full">Assigned</button>
+          <button type="button" onclick="setAdminFilter('Completed', this)" class="adm-pill shrink-0 surface bg-white border border-slate-200 text-slate-600 px-3.5 py-2 rounded-full">Completed</button>
+          <button type="button" onclick="setAdminFilter('Cancelled', this)" class="adm-pill shrink-0 surface bg-white border border-slate-200 text-slate-600 px-3.5 py-2 rounded-full">Cancelled</button>
+        </div>
+      </div>
+
+      <!-- Bookings Management Cards -->
+      <div id="adminBookingsList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // TODO: FIREBASE SYNC (For Live Multi-Device Owner Bookings)
+    // =========================================================================
+    // Right now bookings are saved in localStorage for instant zero-setup demo.
+    // To receive bookings live from customers' phones on the owner's device:
+    // 1. Create a free Firebase Realtime Database project.
+    // 2. Paste your Firebase SDK imports & config below:
+    //
+    //    const firebaseConfig = {
+    //      apiKey: "YOUR_API_KEY",
+    //      authDomain: "YOUR_PROJECT.firebaseapp.com",
+    //      databaseURL: "https://YOUR_PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app",
+    //      projectId: "YOUR_PROJECT",
+    //      storageBucket: "YOUR_PROJECT.appspot.com",
+    //      messagingSenderId: "YOUR_SENDER_ID",
+    //      appId: "YOUR_APP_ID"
+    //    };
+    //
+    // 3. In submitBooking(): call push(ref(db, 'bookings'), booking)
+    // 4. In updateBookingStatus(): call update(ref(db, 'bookings/' + id), { status })
+    // 5. Listen in real time: onValue(ref(db, 'bookings'), (snap) => { ... renderAdminDashboard(); })
+    // =========================================================================
+
+    const STORAGE_KEY = 'tankora_barmer_bookings_v2';
+    const PIN_KEY = 'tankora_owner_pin';
+    let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let sprayRunning = true;
+    let adminFilter = 'All';
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    function getOwnerPin() {
+      return localStorage.getItem(PIN_KEY) || '2026';
+    }
+
+    function playAlertChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.setValueAtTime(880.0, ctx.currentTime + 0.12); // A5
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    // 1. App Init & ?owner=1 Hidden Trigger
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('tnk_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeBtn').textContent = '☀️';
+      }
+      const today = new Date().toISOString().split('T')[0];
+      const dateInp = document.getElementById('bkDate');
+      if (dateInp) { dateInp.value = today; dateInp.min = today; }
+
+      renderCustomerBookings();
+
+      setTimeout(() => {
+        document.getElementById('splashScreen')?.classList.add('hide');
+      }, 2200);
+
+      // Hidden Access Method 2: ?owner=1
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('owner') === '1') {
+        setTimeout(() => openOwnerPinModal(), 600);
+      }
+    });
+
+    // 2. Hidden Access Method 1: Tap footer 5 times quickly within 3 seconds
+    window.handleSecretTap = () => {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 3000);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        clearTimeout(secretTapTimer);
+        openOwnerPinModal();
+      }
+    };
+
+    window.openOwnerPinModal = () => {
+      document.getElementById('ownerPinInput').value = '';
+      document.getElementById('ownerPinErr').classList.add('hidden');
+      document.getElementById('ownerPinModal').classList.add('show');
+      setTimeout(() => document.getElementById('ownerPinInput').focus(), 150);
+    };
+    window.closeOwnerPinModal = () => {
+      document.getElementById('ownerPinModal').classList.remove('show');
+    };
+
+    window.verifyOwnerPin = () => {
+      const entered = document.getElementById('ownerPinInput').value.trim();
+      if (entered === getOwnerPin()) {
+        closeOwnerPinModal();
+        document.getElementById('ownerDashboard').classList.remove('hidden');
+        document.getElementById('adminNewBadge').classList.add('hidden');
+        renderAdminDashboard();
+      } else {
+        document.getElementById('ownerPinErr').classList.remove('hidden');
+      }
+    };
+
+    window.closeOwnerDashboard = () => {
+      document.getElementById('ownerDashboard').classList.add('hidden');
+      renderCustomerBookings();
+    };
+
+    window.toggleAdminSettings = () => {
+      document.getElementById('adminSettingsBox').classList.toggle('hidden');
+    };
+
+    window.saveNewOwnerPin = () => {
+      const newPin = document.getElementById('newOwnerPinInput').value.trim();
+      if (!/^\d{4,8}$/.test(newPin)) return toast('Enter a 4–8 digit numeric PIN');
+      localStorage.setItem(PIN_KEY, newPin);
+      document.getElementById('newOwnerPinInput').value = '';
+      document.getElementById('adminSettingsBox').classList.add('hidden');
+      toast('Owner PIN updated successfully');
+    };
+
+    // 3. Navigation
+    window.go = (tab) => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + tab)?.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.className = 'nav-btn flex flex-col items-center py-2 rounded-2xl transition text-slate-500';
+      });
+      const active = document.getElementById('nav-' + tab);
+      if (active) active.className = 'nav-btn flex flex-col items-center py-2 rounded-2xl bg-[#083344] text-white transition shadow-sm';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'bookings') renderCustomerBookings();
+    };
+
+    // 4. Theme Toggle
+    window.toggleTheme = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('tnk_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+    };
+
+    // 5. Hero Spray Toggle
+    window.toggleHeroSpray = () => {
+      sprayRunning = !sprayRunning;
+      document.getElementById('heroTankWidget').classList.toggle('spray-paused', !sprayRunning);
+      document.getElementById('sprayToggleBtn').textContent = sprayRunning ? '⏸ Pause Spray' : '▶ Start Spray';
+    };
+
+    // 6. Before / After Slider
+    window.updateBeforeAfter = (val) => {
+      document.getElementById('baBeforeWrap').style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      document.getElementById('baDivider').style.left = `${val}%`;
+    };
+
+    // 7. Toast
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    // 8. Customer Booking Modal & Barmer Pincode Validation
+    window.openBooking = (serviceName, fixedPrice) => {
+      const sel = document.getElementById('bkService');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === serviceName || Number(sel.options[i].dataset.price) === fixedPrice) {
+          sel.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('pinError').classList.add('hidden');
+      syncSelectedPrice();
+      document.getElementById('bookingModal').classList.add('show');
+    };
+
+    window.closeBooking = () => {
+      document.getElementById('bookingModal').classList.remove('show');
+    };
+
+    window.syncSelectedPrice = () => {
+      const sel = document.getElementById('bkService');
+      document.getElementById('bkBtnPrice').textContent = '₹' + sel.options[sel.selectedIndex].dataset.price;
+    };
+
+    window.submitBooking = (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('bkPin').value.trim();
+      const pinErr = document.getElementById('pinError');
+
+      if (!/^344\d{3}$/.test(pin)) {
+        pinErr.classList.remove('hidden');
+        toast('Only Barmer (344xxx) bookings accepted');
+        return;
+      }
+      pinErr.classList.add('hidden');
+
+      const sel = document.getElementById('bkService');
+      const opt = sel.options[sel.selectedIndex];
+      const booking = {
+        id: 'TNK-' + Math.floor(1000 + Math.random() * 9000),
+        service: sel.value,
+        size: opt.dataset.size || 'Standard',
+        price: Number(opt.dataset.price),
+        area: document.getElementById('bkArea').value,
+        pin,
+        address: document.getElementById('bkAddress').value.trim(),
+        landmark: document.getElementById('bkLandmark').value.trim(),
+        date: document.getElementById('bkDate').value,
+        slot: document.getElementById('bkSlot').value,
+        name: document.getElementById('bkName').value.trim(),
+        phone: document.getElementById('bkPhone').value.trim(),
+        status: 'Pending',
+        createdAt: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+      };
+
+      bookings.unshift(booking);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+
+      playAlertChime();
+      document.getElementById('adminNewBadge').classList.remove('hidden');
+
+      closeBooking();
+      toast(`✅ New Booking Confirmed: ${booking.id}`);
+      go('bookings');
+    };
+
+    window.cancelCustomerBooking = (id) => {
+      const target = bookings.find(b => b.id === id);
+      if (target) {
+        target.status = 'Cancelled';
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+        renderCustomerBookings();
+        toast('Booking cancelled');
+      }
+    };
+
+    function statusBadgeClass(status) {
+      if (status === 'Completed') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      if (status === 'Assigned') return 'bg-sky-100 text-sky-800 border-sky-200';
+      if (status === 'Cancelled') return 'bg-rose-100 text-rose-800 border-rose-200';
+      return 'bg-amber-100 text-amber-800 border-amber-200';
+    }
+
+    function renderCustomerBookings() {
+      const box = document.getElementById('bookingsList');
+      const dot = document.getElementById('hdrBookingDot');
+      if (dot) dot.classList.toggle('hidden', bookings.filter(b => b.status === 'Pending' || b.status === 'Assigned').length === 0);
+
+      if (!bookings.length) {
+        box.innerHTML = `<div class="surface bg-white rounded-3xl border border-slate-200 p-8 text-center space-y-2">
+          <div class="text-3xl">💧</div>
+          <div class="font-bold text-sm">No bookings yet</div>
+          <p class="text-xs text-slate-500">Book your first Barmer tank cleaning at fixed rates.</p>
+          <button type="button" onclick="openBooking('Overhead Tank (500L)', 399)" class="mt-2 bg-[#0d9488] text-white text-xs font-bold px-5 py-2.5 rounded-full">Book Now</button>
+        </div>`;
+        return;
+      }
+
+      box.innerHTML = bookings.map(b => {
+        const progress = b.status === 'Completed' ? 'w-full bg-emerald-600' : b.status === 'Assigned' ? 'w-2/3 bg-sky-600' : b.status === 'Cancelled' ? 'w-full bg-rose-500' : 'w-1/3 bg-[#0d9488]';
+        return `
+        <div class="surface bg-white rounded-3xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400">${b.id} • Barmer (${b.pin})</span>
+              <h3 class="font-bold text-sm text-[#083344] dark:text-white">${b.service}</h3>
+              <p class="text-[11px] text-slate-500">${b.area} • ${b.address}</p>
+              ${b.landmark ? `<p class="text-[11px] text-slate-500">📍 ${b.landmark}</p>` : ''}
+            </div>
+            <div class="text-right shrink-0">
+              <span class="font-extrabold text-sm text-[#0d9488] block">₹${b.price}</span>
+              <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadgeClass(b.status)}">${b.status}</span>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-xl p-2.5 flex justify-between">
+            <span>📅 ${b.date}</span>
+            <span>⏰ ${b.slot}</span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] font-bold text-slate-400">
+              <span class="${b.status !== 'Cancelled' ? 'text-teal-700 dark:text-teal-400' : ''}">● Pending</span>
+              <span class="${(b.status === 'Assigned' || b.status === 'Completed') ? 'text-sky-700 dark:text-sky-400' : ''}">● Assigned</span>
+              <span class="${b.status === 'Completed' ? 'text-emerald-700 dark:text-emerald-400' : ''}">● Completed</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full ${progress} rounded-full transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] font-semibold text-slate-500">Pay after service</span>
+            ${b.status === 'Pending' ? `<button type="button" onclick="cancelCustomerBooking('${b.id}')" class="text-[11px] font-bold text-rose-600 hover:underline">Cancel</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== OWNER ADMIN PANEL LOGIC ====================
+    window.setAdminFilter = (status, btn) => {
+      adminFilter = status;
+      document.querySelectorAll('.adm-pill').forEach(p => {
+        p.className = 'adm-pill shrink-0 surface bg-white border border-slate-200 text-slate-600 px-3.5 py-2 rounded-full';
+      });
+      if (btn) btn.className = 'adm-pill shrink-0 bg-[#083344] text-white px-3.5 py-2 rounded-full';
+      renderAdminDashboard();
+    };
+
+    window.updateBookingStatus = (id, newStatus) => {
+      const target = bookings.find(b => b.id === id);
+      if (!target) return;
+      target.status = newStatus;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+      renderAdminDashboard();
+      toast(`${id} marked as ${newStatus}`);
+    };
+
+    window.addDemoBookings = () => {
+      const today = new Date().toISOString().split('T')[0];
+      const demos = [
+        {
+          id: 'TNK-' + Math.floor(1000 + Math.random() * 9000),
+          service: 'Full Home Tank Combo (OH + UG)',
+          size: 'OH + UG',
+          price: 999,
+          area: 'Shastri Nagar',
+          pin: '344001',
+          address: 'Plot 14, Sector C',
+          landmark: 'Near Shiv Mandir',
+          date: today,
+          slot: '10 AM – 1 PM',
+          name: 'Mahendra Singh',
+          phone: '9829123456',
+          status: 'Pending',
+          createdAt: 'Just now'
+        },
+        {
+          id: 'TNK-' + Math.floor(1000 + Math.random() * 9000),
+          service: 'Overhead Tank (1000L)',
+          size: '1000L',
+          price: 499,
+          area: 'Mahaveer Nagar',
+          pin: '344001',
+          address: 'Gali No. 3, Main Road',
+          landmark: 'Opp. Jain Hospital',
+          date: today,
+          slot: '2 PM – 5 PM',
+          name: 'Sunita Jain',
+          phone: '9414567890',
+          status: 'Assigned',
+          createdAt: '12m ago'
+        },
+        {
+          id: 'TNK-' + Math.floor(1000 + Math.random() * 9000),
+          service: 'Underground Tank / Tanka',
+          size: 'Underground',
+          price: 799,
+          area: 'Chohtan Road',
+          pin: '344001',
+          address: 'H.No. 42, Krishna Colony',
+          landmark: 'Behind Petrol Pump',
+          date: today,
+          slot: '7 AM – 10 AM',
+          name: 'Bhanwar Lal',
+          phone: '9784112233',
+          status: 'Completed',
+          createdAt: '2h ago'
+        }
+      ];
+      bookings = [...demos, ...bookings];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+      playAlertChime();
+      renderAdminDashboard();
+      toast('✅ 3 Demo Barmer Bookings Added');
+    };
+
+    window.exportBookingsCSV = () => {
+      if (!bookings.length) return toast('No bookings to export');
+      const headers = ['Booking ID', 'Status', 'Service', 'Size', 'Price', 'Name', 'Phone', 'Area', 'Pincode', 'Address', 'Landmark', 'Date', 'Slot', 'Created At'];
+      const rows = bookings.map(b => [
+        b.id, b.status, b.service, b.size || '', b.price, b.name, b.phone, b.area, b.pin, b.address, b.landmark || '', b.date, b.slot, b.createdAt || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TANKORA-Barmer-Bookings-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('CSV downloaded');
+    };
+
+    window.renderAdminDashboard = () => {
+      const total = bookings.length;
+      const pending = bookings.filter(b => b.status === 'Pending').length;
+      const assigned = bookings.filter(b => b.status === 'Assigned').length;
+      const completed = bookings.filter(b => b.status === 'Completed').length;
+      const revenue = bookings.filter(b => b.status === 'Completed').reduce((s, b) => s + Number(b.price || 0), 0);
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiPending').textContent = pending;
+      document.getElementById('kpiAssigned').textContent = assigned;
+      document.getElementById('kpiCompleted').textContent = completed;
+      document.getElementById('kpiRevenue').textContent = '₹' + revenue;
+
+      const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
+      const filtered = bookings.filter(b => {
+        const matchStatus = adminFilter === 'All' || b.status === adminFilter;
+        const hay = `${b.id} ${b.name} ${b.phone} ${b.area} ${b.address} ${b.service}`.toLowerCase();
+        return matchStatus && (!q || hay.includes(q));
+      });
+
+      const listEl = document.getElementById('adminBookingsList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="surface bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs text-slate-500">
+          No matching bookings found. Click <b>+ Add Demo Bookings</b> to test managing requests.
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(b => {
+        const waMsg = `नमस्ते ${b.name} जी! 🙏\n*TANKORA Barmer* से आपकी बुकिंग कन्फर्म हो गई है।\n\n🆔 Booking ID: *${b.id}*\n🛠️ Service: ${b.service}\n📅 Date & Slot: ${b.date} (${b.slot})\n💰 Fixed Price: *₹${b.price}* (Pay after service)\n📍 Location: ${b.area}, Barmer\n\nहमारी टीम समय पर पहुँच जाएगी। धन्यवाद!`;
+        const waUrl = `https://wa.me/91${String(b.phone).replace(/\D/g, '')}?text=${encodeURIComponent(waMsg)}`;
+        return `
+        <div class="surface bg-white rounded-3xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-xs text-[#083344] dark:text-teal-300">${b.id}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadgeClass(b.status)}">${b.status}</span>
+              </div>
+              <h3 class="font-bold text-sm mt-1">${b.service}</h3>
+              <p class="text-[11px] text-slate-500">Tank: <b>${b.size || 'Standard'}</b> • Booked: ${b.createdAt || 'Recent'}</p>
+            </div>
+            <span class="text-base font-extrabold text-[#083344] dark:text-white shrink-0">₹${b.price}</span>
+          </div>
+
+          <div class="surface-muted bg-slate-50 rounded-2xl p-3 text-xs space-y-1 border border-slate-100">
+            <div class="font-bold text-[#083344] dark:text-white">👤 ${b.name} • 📞 ${b.phone}</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-300">📍 ${b.address}, ${b.area}, Barmer (${b.pin})</div>
+            ${b.landmark ? `<div class="text-[11px] text-slate-500">Landmark: ${b.landmark}</div>` : ''}
+            <div class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 pt-0.5">📅 ${b.date} • ⏰ ${b.slot}</div>
+          </div>
+
+          <!-- One-Tap Status & Contact Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <select onchange="updateBookingStatus('${b.id}', this.value)" aria-label="Change booking status" class="p-2 rounded-xl border border-slate-200 text-xs font-bold bg-white">
+              <option value="Pending" ${b.status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
+              <option value="Assigned" ${b.status === 'Assigned' ? 'selected' : ''}>👷 Assigned</option>
+              <option value="Completed" ${b.status === 'Completed' ? 'selected' : ''}>✅ Completed</option>
+              <option value="Cancelled" ${b.status === 'Cancelled' ? 'selected' : ''}>✕ Cancelled</option>
+            </select>
+
+            <div class="flex gap-2">
+              <a href="tel:${b.phone}" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-xl">📞 Call</a>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="bg-[#0d9488] hover:bg-[#0f766e] text-white text-xs font-bold px-3 py-2 rounded-xl">💬 WhatsApp</a>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    };
+  </script>
+</body>
+</html>
