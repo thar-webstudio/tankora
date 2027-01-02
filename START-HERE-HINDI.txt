@@ -1,0 +1,13 @@
+DANGRI DESERT CAMP WEBSITE — START HERE
+
+1) ZIP extract karein.
+2) index.html ko Chrome me open karein.
+3) Website ke pages: Home, Our Story, The Stay, Experiences, Gallery, Contact, Booking Enquiry.
+4) Design change: style.css
+5) WhatsApp number aur booking logic: script.js
+6) Camp ke rates aur inclusions verify karke hi live karein.
+
+IMPORTANT:
+- Photos abhi illustrative stock photos hain, Dangri ke verified original photos nahi.
+- Booking form WhatsApp par enquiry bhejta hai. Live room availability, payment, database ya admin panel abhi connected nahi hain.
+- Live launch se pehle official logo, real photos, policies, exact contact details aur current pricing update karein.
